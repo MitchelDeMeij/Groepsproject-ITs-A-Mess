@@ -51,7 +51,6 @@ def maak_weer_scherm(content_frame):
 
     gekozen_stad_var = tk.StringVar(value="Utrecht")
 
-    # 2. Koppel de StringVar aan de Combobox via 'textvariable'
     stad_keuze = ttk.Combobox(content_frame, textvariable=gekozen_stad_var, values=list(locaties.keys()),
                               font=("Arial", 11), state="readonly", width=25)
     stad_keuze.pack(anchor="w", padx=50, pady=5)
