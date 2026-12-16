@@ -1,27 +1,19 @@
-# widgets = gui elements buttons textboxes labels images
-# windows = serves as a container for widgets
-
 from tkinter import *
-from tkinter import ttk
-from PIL import Image, ImageTk
 import tkinter as tk
-
+import planten
+import weatherapp
+import smarthome
 
 window = tk.Tk()
 window.geometry("1000x650")
-window.title("Studentencheck - Dashboard")
+window.title("Farmit - Dashboard")
 window.config(background="#000000")
 
-try:
-    icon = ImageTk.PhotoImage(file="../PNG pictures/schoolsupplies.jpg")
-    window.iconphoto(True, icon)
-except Exception as e:
-    print("Icoon kon niet geladen worden:", e)
 
 window.rowconfigure(0, weight=1)
 window.columnconfigure(1, weight=1)
 
-sidebar = tk.Frame(window, bg="#1a1a1a", width=250)
+sidebar = tk.Frame(window, bg="#28282B", width=250)
 sidebar.pack(side=tk.LEFT, fill=tk.Y)
 
 content_frame = tk.Frame(window, bg="#000000")
@@ -32,20 +24,22 @@ def toon_app(app_naam):
     for widget in content_frame.winfo_children():
         widget.destroy()
 
+    if app_naam == "planten":
+        planten.open_planten_overzicht(content_frame)
+        return
+
     titel = tk.Label(content_frame, text=app_naam, fg="white", bg="#000000", font=("Arial", 18, "bold"))
     titel.pack(pady=20, anchor="w", padx=50)
 
-    if app_naam == "Plant 1":
-        tk.Label(content_frame, text="informatie over plant 1.", fg="gray", bg="#000000",
+    if app_naam == "weer":
+        weatherapp.maak_weer_scherm(content_frame)
+        tk.Label(content_frame, text="het weer van de komende week .", fg="gray", bg="#000000",
                  font=("Arial", 12)).pack(anchor="w", padx=50)
 
-    elif app_naam == "Plant 2":
-        tk.Label(content_frame, text="informatie over plant 2 .", fg="gray", bg="#000000",
+    elif app_naam == "smart home":
+        smarthome(content_frame)
+        tk.Label(content_frame, text="informatie over thuis.", fg="gray", bg="#000000",
                  font=("Arial", 12)).pack(anchor="w", padx=50)
-
-    elif app_naam == "Plant 3":
-        tk.Label(content_frame, text="informatie over plant 3.", fg="gray", bg="#000000",
-             font=("Arial", 12)).pack(anchor="w", padx=50)
 
     elif app_naam == "Instellingen":
         tk.Label(content_frame, text="verander hier de naam van de planten.", fg="gray", bg="#000000",
@@ -54,9 +48,9 @@ def toon_app(app_naam):
 
 
 apps_lijst = [
-    "Plant 1",
-    "Plant 2",
-    "Plant 3",
+    "planten",
+    "weer",
+    "smart home",
     "Instellingen",
 ]
 
@@ -69,13 +63,11 @@ for app in apps_lijst:
         fg="white",
         font=("Arial", 11, "bold"),
         relief=FLAT,
-        activebackground="#555555",
-        activeforeground="white",
         anchor="w",
         padx=20
     )
     knop.pack(pady=8, padx=10, fill=tk.X)
 
-toon_app("Plant 1")
+toon_app("planten")
 
 window.mainloop()
